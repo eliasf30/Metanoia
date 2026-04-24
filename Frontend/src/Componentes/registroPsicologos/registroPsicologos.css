@@ -1,0 +1,52 @@
+/* Ya no necesitamos redefinir submitbutton ni register-card */
+
+.met-preview-image {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--color-met-primary-dark);
+  margin-bottom: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.met-contador-caracteres {
+  position: absolute;
+  bottom: 5px;
+  right: 12px;
+  font-size: 0.8rem;
+  color: var(--color-met-primary);
+  margin: 0;
+}
+
+.met-descripcion-container {
+  position: relative;
+}
+
+/* Ajuste de Card para dispositivos pequeños */
+@media (max-width: 768px) {
+  .met-card {
+    width: 90vw !important;
+  }
+}
+
+/* Estilo del botón de Validación de Matrícula */
+.met-btn-outline-primary {
+  border-color: var(--color-met-primary-dark);
+  color: var(--color-met-primary-dark);
+  transition: all 0.3s ease;
+}
+
+.met-btn-outline-primary:hover:not(:disabled) {
+  background-color: var(--color-met-primary-dark);
+  color: white;
+  box-shadow: 0 2px 4px rgba(100, 149, 237, 0.4);
+}
+
+/* Estilo para el texto de Validado OK */
+.text-success {
+  color: var(--color-met-mint) !important;
+  font-weight: bold;
+  font-size: 0.9rem;
+}

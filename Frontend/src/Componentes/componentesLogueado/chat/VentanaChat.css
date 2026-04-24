@@ -1,0 +1,301 @@
+.ventana-chat {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 320px;
+  height: 450px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 10000;
+  background-color: var(--color-met-bg-light) !important;
+  /* Fondo blanco */
+  box-shadow: 0 4px 12px rgba(100, 149, 237, 0.3);
+  /* Sombra azul/pastel */
+}
+
+.chat-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  background: linear-gradient(
+    135deg,
+    #9284b8 0%,
+    #4b78a3 50%,
+    #6acad7 100%
+  ) !important;
+  color: white !important;
+  border-bottom: 1px solid var(--color-met-mint) !important;
+}
+
+.chat-header-btn {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.chat-header-btn:hover {
+  background: white;
+}
+
+.chat-header-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  min-width: 0;
+  border-radius: 8px;
+  padding: 3px 6px;
+  transition: background 0.18s;
+}
+
+.chat-header-center:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.chat-header-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+
+.chat-header-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.7);
+  display: block;
+}
+
+
+.chat-header-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  min-width: 0;
+  gap: 1px;
+}
+
+.chat-header-nombre {
+  color: white;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.chat-header-sub {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.chat-img {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+@media (max-width: 480px) {
+  .chat-header-avatar { width: 32px; height: 32px; }
+  .chat-header-avatar-wrap { width: 32px; height: 32px; }
+  .chat-header-nombre { font-size: 0.82rem; max-width: 120px; }
+  .chat-header-sub { font-size: 0.65rem; }
+}
+
+.chat-mensajes {
+  flex: 1;
+  overflow-y: auto;
+  background: #e8e8ea !important;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ——— Wrapper: posiciona la burbuja a izq o der ——— */
+.mensaje-wrapper {
+  display: flex;
+  width: 100%;
+}
+
+.mensaje-wrapper.yo {
+  justify-content: flex-end;   /* mis mensajes: derecha */
+}
+
+.mensaje-wrapper.otro {
+  justify-content: flex-start; /* mensajes ajenos: izquierda */
+}
+
+/* ——— Burbuja estilo WhatsApp ——— */
+.mensaje-burbuja {
+  max-width: 70%;
+  padding: 8px 12px;
+  border-radius: 18px;
+  word-wrap: break-word;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Mis mensajes — azul, esquina inf-derecha plana */
+.mensaje-wrapper.yo .mensaje-burbuja {
+  background-color: #7caada;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+/* Mensajes del otro — verde, esquina inf-izquierda plana */
+.mensaje-wrapper.otro .mensaje-burbuja {
+  background-color: #76e38f;
+  color: #1a1a1a;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-top: 1px solid #ddd;
+  background-color: white;
+}
+
+.chat-input input {
+  flex: 1;
+}
+
+.chat-input .btn-primary {
+  background: var(--color-met-primary) !important;
+  border: none !important;
+  color: rgb(255, 255, 255) !important;
+  transition: all 0.3s ease-in-out;
+}
+
+/* 🟢 Hover: Fondo Claro, Texto Negro para el botón "Enviar" */
+.chat-input .btn-primary:hover:not(:disabled) {
+  background: var(--color-met-primary) !important;
+  color: var(--color-met-text) !important;
+  opacity: 1;
+}
+
+/* Boton "X" en el header */
+.chat-header .btn-light {
+  background-color: white !important;
+  color: var(--color-met-primary-dark) !important;
+  border: none !important;
+  transition: all 0.2s ease-in-out;
+  font-weight: 600;
+  margin-right: 15px;
+  padding: 2px 6px !important;
+  margin-left: -5px;
+}
+
+.chat-header .btn-light:hover {
+  background-color: var(--color-met-accent) !important;
+  /* Lavanda Pálida */
+  color: var(--color-met-text) !important;
+  /* Texto negro */
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.emoji-picker {
+  position: fixed;
+  bottom: 150px;
+  right: 30px;
+  z-index: 2000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+/* Botón "X" de cerrar ventana */
+.chat-header .btn-light {
+  background-color: white !important;
+  color: var(--color-met-primary-dark) !important;
+  border: none !important;
+  opacity: 0.9;
+}
+
+.chat-header .btn-light:hover {
+  opacity: 1;
+}
+
+.chat-footer form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-footer .btn-emoji-toggle {
+  flex: 0 0 40px; /* ancho fijo */
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.chat-footer input {
+  flex: 1; /* ocupa todo el espacio restante */
+  min-width: 0; /* importante en flex */
+}
+
+.chat-footer form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-footer .btn-emoji-toggle {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.chat-footer input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 🔥 BOTÓN ENVIAR COMPACTO */
+.chat-footer .btn-primary {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emoji-picker-container {
+  position: fixed;
+  bottom: 140px; /* ajustalo según altura del chat */
+  right: 30px;   /* alineado con el chat */
+  z-index: 999999;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  border-radius: 12px;
+}

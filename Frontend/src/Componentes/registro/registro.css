@@ -1,0 +1,29 @@
+.met-registro-btn {
+  width: 120px;
+  height: 120px;
+  /* Borde sutil del color primario */
+  border: 2px solid var(--color-met-primary-dark);
+  border-radius: 10px;
+  background-color: var(--color-met-bg-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.met-registro-btn:hover {
+  background-color: var(
+    --color-met-primary-light
+  ); /* Fondo pastel al hacer hover */
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: var(--met-shadow);
+}
+
+.met-registro-btn .btn-text {
+  display: block;
+}

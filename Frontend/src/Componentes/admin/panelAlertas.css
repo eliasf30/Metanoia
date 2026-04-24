@@ -1,0 +1,886 @@
+/* ============================================================
+   panelAlertas.css — adicional a panelAdmin.css
+   ============================================================ */
+
+/* ── Panel más ancho ──────────────────────────────────────── */
+.panel-alertas-wide {
+  max-width: 1400px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* ── Franja lateral ───────────────────────────────────────── */
+.alerta-barra {
+  width: 6px;
+  min-height: 48px;
+  height: 100%;
+  background: #cbd5e1;
+}
+.alerta-barra-analizando { background: #a78bfa; }
+
+/* ── Filas especiales ─────────────────────────────────────── */
+.fila-analizando { background-color: #faf5ff !important; }
+.fila-eliminada  { opacity: 0.75; }
+.fila-vista      { opacity: 0.6; }
+
+/* ── Texto contenido ──────────────────────────────────────── */
+.texto-alerta {
+  color: #374151;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.contenido-celda { word-break: break-word; }
+
+/* ── Columna usuario ──────────────────────────────────────── */
+.col-usuario { white-space: nowrap; min-width: 160px; }
+.usuario-nombre {
+  font-weight: 700;
+  font-size: 0.87rem;
+  color: #1e293b;
+  max-width: 180px;
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  cursor: default;
+}
+
+/* Pequeño badge de cantidad de mensajes */
+.alertas-count-badge {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+.alertas-count-badge-alerta {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+/* ── Badges estado ────────────────────────────────────────── */
+.badge-inline-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ec-badge-eliminado {
+  background: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fed7aa;
+}
+.badge-estado {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.badge-analisis  { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+.badge-finalizado{ background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+.badge-pendiente { background: #fef9c3; color: #92400e; border: 1px solid #fde68a; }
+
+/* ── Buscador ─────────────────────────────────────────────── */
+.buscador-alertas {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+.buscador-fila {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.buscador-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+}
+.buscador-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+.buscador-input  { padding-left: 30px !important; }
+.buscador-fechas { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.buscador-fechas input { max-width: 140px; }
+
+/* ── Spinner ──────────────────────────────────────────────── */
+.spinner-tiny {
+  display: inline-block;
+  width: 11px; height: 11px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin-tiny 0.7s linear infinite;
+  vertical-align: middle;
+}
+@keyframes spin-tiny { to { transform: rotate(360deg); } }
+
+/* ── Modal overlay ────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  animation: fadeInOverlay 0.15s ease;
+}
+@keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-revision {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 520px;
+  animation: slideUpModal 0.2s ease;
+  overflow: hidden;
+}
+@keyframes slideUpModal {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+
+.modal-revision-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.modal-revision-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+.modal-cerrar {
+  background: none; border: none;
+  font-size: 1rem; color: #94a3b8;
+  cursor: pointer; padding: 2px 6px;
+  border-radius: 4px; transition: background 0.15s;
+}
+.modal-cerrar:hover { background: #f1f5f9; color: #475569; }
+
+.modal-revision-body { padding: 18px 22px; }
+
+.modal-divider { border-color: #e2e8f0; margin: 14px 0; }
+
+.modal-revision-footer {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 22px 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.modal-footer-fila { display: flex; gap: 8px; flex-wrap: wrap; }
+.modal-footer-acciones { justify-content: center; }
+.modal-footer-acciones .btn-modal { flex: 1; min-width: 110px; justify-content: center; }
+
+@media (max-width: 420px) {
+  .modal-footer-acciones .btn-modal { flex: 1 1 100%; }
+}
+
+/* ── Header panel ─────────────────────────────────────────── */
+.panel-admin-header {
+  display: block;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #f1f5f9;
+}
+.subtitulo-panel {
+  font-size: 0.88rem; color: #64748b;
+  margin: 4px 0 0; line-height: 1.6;
+}
+
+/* ── Botones de acción (32×32 icon-only) ──────────────────── */
+.btn-group-alertas {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.btn-accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  padding: 0; border-radius: 8px; border: none;
+  font-size: 0.9rem; cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1; flex-shrink: 0;
+}
+
+.btn-accion-ir {
+  background: #e0e7ff; color: #3730a3;
+  width: auto; padding: 0 11px; gap: 5px;
+  font-size: 0.78rem; font-weight: 600;
+}
+.btn-accion-ir:hover:not(:disabled) { background: #c7d2fe; }
+
+.btn-accion-ver {
+  background: #f0f9ff; color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+.btn-accion-ver:hover { background: #e0f2fe; }
+
+.btn-accion-ok  { background: #d1fae5; color: #065f46; }
+.btn-accion-ok:hover { background: #a7f3d0; }
+
+.btn-accion-analizar { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+.btn-accion-analizar:hover { background: #ddd6fe; }
+
+.btn-accion-detalle { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+.btn-accion-detalle:hover { background: #e2e8f0; color: #1e293b; }
+
+.btn-accion-eliminar { background: #fee2e2; color: #991b1b; }
+.btn-accion-eliminar:hover { background: #fecaca; }
+
+.btn-accion-disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Botón Ir cuando el comentario fue eliminado ──────────────────────────── */
+.btn-ir-eliminado-wrap {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-accion-eliminado {
+  opacity: 0.35;
+  filter: grayscale(40%);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn-accion-eliminado:hover {
+  background: #e0e7ff !important;
+  opacity: 0.5;
+}
+
+/* Tooltip — posicionado fixed para no quedar atrapado en overflow hidden */
+.btn-ir-tooltip {
+  position: fixed;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: #f9fafb;
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 7px;
+  white-space: nowrap;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  animation: fadeInTooltip 0.14s ease;
+}
+@keyframes fadeInTooltip {
+  from { opacity: 0; transform: translateX(-50%) translateY(3px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0);   }
+}
+
+/* Shake propio — más expresivo que el del candado */
+@keyframes shakeTrash {
+  0%   { transform: rotate(0deg)   scale(1);    }
+  12%  { transform: rotate(-14deg) scale(1.18); }
+  28%  { transform: rotate(11deg)  scale(1.12); }
+  44%  { transform: rotate(-8deg)  scale(1.06); }
+  60%  { transform: rotate(6deg)   scale(1.04); }
+  76%  { transform: rotate(-3deg)  scale(1);    }
+  90%  { transform: rotate(2deg)   scale(1);    }
+  100% { transform: rotate(0deg)   scale(1);    }
+}
+.btn-ir-shake {
+  animation: shakeTrash 0.5s ease forwards;
+  opacity: 0.75 !important;
+  color: #dc2626 !important;
+  background: #fee2e2 !important;
+}
+
+/* ── Tuerca gestionar caso ────────────────────────────────── */
+.btn-accion-gestionar {
+  background: transparent;
+  color: #94a3b8;
+  border: 1.5px solid #e2e8f0;
+  width: 32px; height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-accion-gestionar:hover { background: #f1f5f9; color: #475569; }
+/* Cuando es mi caso — púrpura */
+.btn-accion-gestionar-mio {
+  background: #ede9fe;
+  color: #6d28d9;
+  border-color: #c4b5fd;
+}
+.btn-accion-gestionar-mio:hover { background: #ddd6fe; }
+
+/* ── Botón "Visto" ────────────────────────────────────────── */
+.btn-visto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  border-radius: 50%; border: none;
+  background: #f1f5f9; color: #94a3b8;
+  font-size: 1rem; cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-visto:hover { background: #e2e8f0; color: #475569; }
+.btn-visto-activo {
+  background: #d1fae5; color: #15803d;
+}
+.btn-visto-activo:hover { background: #a7f3d0; }
+
+/* Solo lectura: cursor distinto pero mismo aspecto visual */
+.btn-visto-readonly { cursor: default; }
+.btn-visto-readonly:hover { background: #f1f5f9; color: #94a3b8; }
+.btn-visto-readonly.btn-visto-activo:hover { background: #d1fae5; color: #15803d; }
+
+/* Icono del candado: mismo color que el check inactivo */
+.btn-visto-lock-icon {
+  color: #94a3b8 !important;
+}
+/* Si el botón estaba activo (visto=verde) y aparece el lock, lo muestra en verde apagado */
+.btn-visto-activo .btn-visto-lock-icon {
+  color: #6ee7b7 !important;
+}
+
+/* Animación shake — ocurre al mismo tiempo que aparece el candado */
+@keyframes vibraCandado {
+  0%   { transform: rotate(0deg) scale(1); }
+  15%  { transform: rotate(-12deg) scale(1.15); }
+  30%  { transform: rotate(10deg) scale(1.1); }
+  45%  { transform: rotate(-8deg) scale(1.05); }
+  60%  { transform: rotate(6deg) scale(1.05); }
+  75%  { transform: rotate(-4deg) scale(1); }
+  90%  { transform: rotate(2deg) scale(1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+.btn-visto-shake {
+  animation: vibraCandado 0.45s ease forwards;
+}
+
+/* ── Columnas ordenables ──────────────────────────────────── */
+.th-sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+.th-sortable:hover { background: #e9ecef; }
+.sort-icon { font-size: 0.6rem; vertical-align: super; margin-left: 3px; }
+.sort-icon-inactivo { color: #c8d0d8; }
+.sort-icon-activo   { color: #5b21b6; font-weight: 700; }
+
+/* ── Botones del footer del modal ─────────────────────────── */
+.btn-modal {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 10px; border: none;
+  font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  transition: all 0.18s ease; white-space: nowrap; line-height: 1;
+}
+.btn-modal i { font-size: 0.88rem; }
+
+.btn-modal-cerrar  { background: #f1f5f9; color: #475569; border: 1.5px solid #e2e8f0; }
+.btn-modal-cerrar:hover { background: #e2e8f0; color: #1e293b; border-color: #cbd5e1; }
+
+/* Tomar caso — lavanda */
+.btn-modal-tomar {
+  background: #ede9fe;
+  color: #5b21b6;
+  border: 1.5px solid #c4b5fd;
+}
+.btn-modal-tomar:hover {
+  background: #7c3aed;
+  color: white;
+  border-color: #7c3aed;
+  transform: translateY(-1px);
+}
+
+.btn-modal-liberar {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #fff; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+.btn-modal-liberar:hover { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); transform: translateY(-1px); }
+
+.btn-modal-guardar {
+  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+  color: #fff; box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+}
+.btn-modal-guardar:hover { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); transform: translateY(-1px); }
+
+.btn-modal-finalizar {
+  background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+  color: #fff; box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+}
+.btn-modal-finalizar:hover { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); transform: translateY(-1px); }
+
+/* ── Botón Volver ─────────────────────────────────────────── */
+.btn-volver-panel {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 18px; border-radius: 22px; border: none;
+  background: linear-gradient(135deg, #6495ed 0%, #a892e3 100%);
+  color: white; font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: opacity 0.18s, transform 0.12s, box-shadow 0.18s;
+  box-shadow: 0 4px 12px rgba(100, 149, 237, 0.3);
+}
+.btn-volver-panel:hover { opacity: 0.92; transform: translateY(-1px); color: white; }
+.btn-volver-panel i { font-size: 0.88rem; }
+
+/* ── Columna responsable ──────────────────────────────────── */
+.col-responsable { text-align: center; min-width: 120px; }
+.responsable-stack { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.responsable-nombre-txt {
+  font-size: 0.84rem; font-weight: 700;
+  white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; max-width: 180px;
+}
+.responsable-stack.analisis   .responsable-nombre-txt { color: #5b21b6; }
+.responsable-stack.finalizado .responsable-nombre-txt { color: #15803d; }
+.responsable-fecha-txt { font-size: 0.71rem; color: #9ca3af; white-space: nowrap; }
+.responsable-vacio { color: #cbd5e1; font-size: 0.9rem; }
+.yo-badge {
+  background: #ede9fe; color: #6d28d9;
+  border-radius: 6px; padding: 0 5px;
+  font-size: 0.65rem; font-weight: 700;
+}
+.usuario-rol-label { font-size: 0.72rem; color: #7c6bc9; font-weight: 500; margin-top: 1px; }
+
+/* ══════════════════════════════════════════════════════════
+   SECCIÓN CONSULTANTE
+══════════════════════════════════════════════════════════ */
+
+.seccion-consultante {
+  animation: fadeInSection 0.2s ease;
+}
+@keyframes fadeInSection {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Botón volver dentro de la sección */
+.btn-volver-seccion {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 16px; border-radius: 20px;
+  background: #f1f5f9; color: #475569;
+  font-size: 0.82rem; font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid #e2e8f0;
+  transition: all 0.15s;
+  margin-bottom: 0;
+}
+.btn-volver-seccion:hover { background: #e2e8f0; color: #1e293b; }
+.btn-volver-seccion i { font-size: 0.85rem; }
+
+/* Acciones esquina superior derecha de la card (tuerca + volver) */
+.consultante-card-acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+/* Card del consultante */
+.consultante-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(135deg, #f5f3ff 0%, #faf7ff 100%);
+  border: 1px solid #ddd6fe;
+  border-left: 4px solid #7c3aed;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 0;
+}
+
+.consultante-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.consultante-nombre {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #3730a3;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.consultante-rol {
+  display: inline-block;
+  padding: 2px 10px;
+  background: #ede9fe;
+  color: #5b21b6;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.consultante-total {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Fila nombre + rol + total */
+.consultante-nombre-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Avatar real del consultante ──────────────────────── */
+.consultante-avatar-wrap {
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  position: relative;
+}
+.consultante-avatar-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #a78bfa;
+  display: block;
+}
+.consultante-avatar-fallback {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #ede9fe;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  color: #a78bfa;
+  border: 2px solid #ddd6fe;
+}
+
+/* ── Datos del consultante ────────────────────────────── */
+.consultante-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+.consultante-dato-fila {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #475569;
+}
+.consultante-dato-fila i {
+  color: #a78bfa;
+  font-size: 0.8rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.consultante-datos-cargando {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+/* ── Filas de eventos analistas dentro de la tabla ────── */
+.fila-evento-analista td {
+  background: transparent !important;
+  border-bottom: none !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+
+.evento-analista-linea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6b7280;
+  position: relative;
+  text-align: center;
+}
+
+/* Líneas horizontales antes y después del texto */
+.evento-analista-linea::before,
+.evento-analista-linea::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 0 10px;
+}
+
+/* Colores por tipo */
+.evento-analista-linea.evt-tomado {
+  color: #6d28d9;
+}
+.evento-analista-linea.evt-tomado::before,
+.evento-analista-linea.evt-tomado::after {
+  background: #ddd6fe;
+}
+.evento-analista-linea.evt-dejado {
+  color: #b45309;
+}
+.evento-analista-linea.evt-dejado::before,
+.evento-analista-linea.evt-dejado::after {
+  background: #fde68a;
+}
+
+/* ── Modal tomar caso ─────────────────────────────────── */
+.modal-tomar-caso {
+  max-width: 400px !important;
+}
+.modal-tomar-usuario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 0 10px;
+  text-align: center;
+}
+.modal-tomar-nombre {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+.modal-tomar-tipo {
+  display: inline-block;
+  padding: 3px 12px;
+  background: #ede9fe;
+  color: #5b21b6;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.modal-tomar-estado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.modal-tomar-estado-mio {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  color: #15803d;
+}
+.modal-tomar-estado-otro {
+  background: #fff7ed;
+  border: 1.5px solid #fed7aa;
+  color: #c2410c;
+}
+
+/* Historial dentro del modal — igual estilo que la tabla */
+.modal-historial-wrap {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+/* Los .evento-analista-linea dentro del modal NO tienen flex-1 en las líneas */
+.modal-historial-wrap .evento-analista-linea {
+  justify-content: flex-start;
+  font-size: 0.75rem;
+  padding: 3px 0;
+}
+.modal-historial-wrap .evento-analista-linea::before { display: none; }
+.modal-historial-wrap .evento-analista-linea::after  { display: none; }
+
+/* ── Filas multiples alertas ──────────────────────────── */
+.fila-multiples-alertas {
+  background-color: #faf5ff !important;
+}
+.fila-multiples-alertas:hover {
+  background-color: #f3e8ff !important;
+}
+
+/* ── Buscador simplificado ────────────────────────────── */
+.buscador-simple-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 480px;
+}
+.buscador-simple-wrap .buscador-icon {
+  position: absolute;
+  left: 10px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+.buscador-simple-wrap .buscador-input {
+  padding-left: 32px;
+  padding-right: 32px;
+  border-radius: 20px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+.buscador-simple-wrap .buscador-input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+  outline: none;
+  background: #fff;
+}
+.btn-limpiar-inline {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.btn-limpiar-inline:hover { color: #475569; }
+
+/* ── Buscador con toggle a la derecha ─────────────────────── */
+.buscador-alertas {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+
+.buscador-fila-principal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* El buscador ocupa todo el espacio disponible */
+.buscador-fila-principal .buscador-simple-wrap {
+  flex: 1;
+  min-width: 200px;
+  max-width: none;
+}
+
+/* ── Toggle switch estilo on/off ──────────────────────────── */
+.toggle-switch-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.toggle-switch-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.toggle-label-activo {
+  color: #4c1d95;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: #cbd5e1;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+  flex-shrink: 0;
+}
+.toggle-switch:hover {
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+.toggle-switch.toggle-switch-on {
+  background: #7c3aed;
+}
+
+.toggle-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: block;
+}
+.toggle-switch-on .toggle-switch-thumb {
+  transform: translateX(20px);
+}
+
+/* ── Nombre consultante en tabla — clickeable ─────────────── */
+.usuario-nombre-link {
+  cursor: pointer !important;
+  transition: color 0.15s ease;
+}
+.usuario-nombre-link:hover {
+  color: #6d28d9 !important;
+  text-decoration: underline;
+}
+
+/* ── Nombre consultante en card — clickeable ──────────────── */
+.consultante-nombre-link {
+  cursor: pointer;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+.consultante-nombre-link:hover {
+  color: #5b21b6;
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .consultante-card { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .consultante-card-acciones { flex-direction: row; align-self: auto; }
+}
+@media (max-width: 640px) {
+  .buscador-fila { flex-direction: column; align-items: stretch; }
+  .modal-revision { border-radius: 12px; }
+  .panel-alertas-wide { padding-left: 12px !important; padding-right: 12px !important; }
+}
+/* fin */

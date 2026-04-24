@@ -1,0 +1,160 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Lexend+Giga:wght@100..900&display=swap");
+/* ======================================= */
+/* PALETA DE COLORES PASTEL METANOIA */
+/* ======================================= */
+:root {
+  /* Fondo */
+  --color-met-bg: #cfe0db;
+
+  --color-met-bg-light: #ffffff;
+  /* Primarios (Tonos Fríos) */
+  --color-met-primary-dark: #6495ed;
+  /* Azul Maíz (Medium) */
+  --color-met-primary: #87ceeb;
+  /* Azul Pálido (Light Sky Blue) */
+  --color-met-primary-light: #add8e6;
+  /* Azul Claro (Light Blue) */
+
+  /* Acentos (Tonos Cálidos/Neutros) */
+  --color-met-accent-dark: #a892e3;
+  /* Morado Claro (Medium Orchid) */
+  --color-met-accent: #c3b1e1;
+  /* Lavanda Pálida */
+  --color-met-mint: #b0e0e6;
+  /* Azul Menta (Powder Blue) */
+
+  /* Tipografía */
+  --color-met-text: #000000;
+  --color-met-text-light: #5e7082;
+
+  /* Gradiente Base (Violeta -> Azul -> Menta) */
+  --met-gradient: linear-gradient(135deg,
+      #b7aadb 0%,
+      #6495ed 50%,
+      #b0e0e6 100%) !important;
+
+  /* Sombra Estándar */
+  --met-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ======================================= */
+/* ESTILOS BASE */
+/* ======================================= */
+
+/* 🟢 NUEVO: Keyframes para el movimiento sutil */
+@keyframes subtle-shift {
+  0% {
+    background-position: 0% 50%;
+    /* Inicia a la izquierda */
+  }
+
+  50% {
+    background-position: 100% 50%;
+    /* Se mueve a la derecha */
+  }
+
+  100% {
+    background-position: 0% 50%;
+    /* Regresa al inicio */
+  }
+}
+
+/* 🟢 MODIFICACIÓN: Aplicar animación a body */
+body {
+  background: var(--color-met-bg); 
+  background-size: auto;
+  animation: none;
+  font-family: "Poppins", sans-serif;
+  color: var(--color-met-text);
+  margin: 0;
+}
+
+#root {
+  text-align: center;
+  min-height: 100vh;
+  padding-top: 13vh;
+  background: var(--color-met-bg); /* Aseguramos que #root use el color pastel */
+}
+
+body {
+  background: var(--color-met-bg);
+  font-family: "Poppins", sans-serif;
+  color: var(--color-met-text);
+  margin: 0;
+}
+
+/* Estilo unificado para tarjetas/contenedores (anteriormente .register-card, .card) */
+.met-card {
+  background-color: var(--color-met-bg-light);
+  border-radius: 1.5rem !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border: none !important;
+}
+
+/* Estilo unificado para el botón de submit (Ingresar/Registrarse) */
+.met-btn-submit {
+  background: var(--met-gradient);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.625rem;
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 6px 12px rgba(100, 149, 237, 0.4);
+}
+
+.met-btn-submit:hover:not(:disabled) {
+  opacity: 0.95;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(100, 149, 237, 0.5);
+}
+
+/* Estilos de Formulario Base */
+.form-control,
+.form-select,
+.form-control-clean {
+  border-radius: 0.5rem;
+  border: 1px solid #ced4da;
+  padding: 0.75rem 1rem;
+  box-shadow: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-control-clean:focus {
+  border-color: var(--color-met-primary-dark);
+  box-shadow: 0 0 0 0.2rem rgba(100, 149, 237, 0.25);
+  outline: none;
+}
+
+/* Estilos de Links y mensajes de error (reutilizando clases de Bootstrap pero con color pastel) */
+.met-link {
+  color: var(--color-met-primary-dark);
+  text-decoration: none;
+  transition: color 0.2s;
+  font-size: 0.9rem;
+}
+
+.met-link:hover {
+  color: var(--color-met-accent-dark);
+  text-decoration: underline;
+}
+
+.text-danger {
+  color: #e35353 !important;
+  /* Rojo suave */
+  font-size: 0.85rem;
+}
+
+.met-text-hero {
+    /* Color Lila/Morado de la imagen */
+    color: var(--color-met-accent-dark); 
+    /* Usamos Lexend Giga para mejor legibilidad sin perder potencia */
+    font-family: 'Lexend Giga', sans-serif; 
+    font-weight: 700;
+    /* 🟢 CORRECCIÓN: Reduce el espaciado entre letras */
+    letter-spacing: -4px; 
+}

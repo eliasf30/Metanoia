@@ -1,0 +1,358 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100vw;
+    height: 12vh;
+    min-height: 60px;
+    max-height: 80px;
+    padding: 0 24px;
+    border-bottom: 1px solid rgb(220, 220, 220);
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1030;
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar.scrolled {
+    height: 8vh;
+    min-height: 52px;
+    padding: 0 16px;
+}
+
+/* Izquierda */
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.logo-navbar {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar.scrolled .logo-navbar {
+    width: 36px;
+    height: 36px;
+}
+
+.navbar-text-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    line-height: 1.2;
+}
+
+.navbar-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+    margin-top: 6px;
+    color: var(--color-met-primary-dark);
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar.scrolled .navbar-title {
+    font-size: 1.15rem;
+    margin-top: 0;
+}
+
+.navbar-text {
+    font-size: 0.88rem;
+    color: #666;
+    margin: 0;
+    opacity: 1;
+    transition: all 0.3s ease-in-out;
+    white-space: nowrap;
+}
+
+.navbar.scrolled .navbar-text {
+    display: none;
+}
+
+/* Derecha */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px !important;
+    transition: gap 0.2s ease-in-out;
+}
+
+.navbar.scrolled .navbar-right {
+    gap: 12px;
+}
+
+/* Botón usuario */
+.user-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f8f9fa;
+    padding: 5px 8px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.navbar.scrolled .user-button {
+    padding: 3px 6px;
+}
+
+.user-button:hover {
+    transform: scale(1.02);
+}
+
+.principal-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ddd;
+    transition: all 0.2s ease-in-out;
+    flex-shrink: 0;
+}
+
+.navbar.scrolled .principal-avatar {
+    width: 32px;
+    height: 32px;
+}
+
+.principal-nombre {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #333;
+    white-space: nowrap;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.principal-logout {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #e63946;
+    color: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease-in-out, transform 0.1s;
+    white-space: nowrap;
+}
+
+.navbar.scrolled .principal-logout {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+}
+
+.principal-logout:hover {
+    background-color: #c92c3d;
+    transform: scale(1.05);
+}
+
+/* Iconos de configuración / admin / alertas */
+.btn-config,
+.btn-admin {
+    background: none;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+    flex-shrink: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-config:hover {
+    transform: rotate(45deg);
+    color: var(--color-met-primary-dark);
+}
+
+.btn-admin:hover {
+    transform: scale(1.1);
+    color: var(--color-met-accent-dark);
+}
+
+.btn-alertas {
+    position: relative;
+    background: none;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+    flex-shrink: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-alertas:hover {
+    transform: scale(1.1);
+    color: #dc2626;
+}
+
+.badge-alerta {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #dc2626;
+    color: white;
+    font-size: 0.6rem;
+    font-weight: 600;
+    padding: 2px 5px;
+    border-radius: 50%;
+}
+
+.btn-config i,
+.btn-admin i,
+.btn-alertas i {
+    transition: font-size 0.2s ease-in-out;
+}
+
+.navbar.scrolled .btn-config i,
+.navbar.scrolled .btn-admin i,
+.navbar.scrolled .btn-alertas i {
+    font-size: 1.1rem !important;
+}
+
+/* Wrapper de detalles del usuario */
+.user-details-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+/* ======================================= */
+/* RESPONSIVE: Tablet (max 768px)          */
+/* ======================================= */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 14px;
+    }
+
+    .navbar-text-div {
+        display: none; /* Ocultamos texto en tablet para ahorrar espacio */
+    }
+
+    .logo-navbar {
+        width: 42px;
+        height: 42px;
+    }
+
+    .principal-nombre {
+        display: none; /* Ocultamos nombre en tablet */
+    }
+
+    .user-details-wrap {
+        gap: 6px;
+    }
+
+    .principal-logout {
+        font-size: 0.8rem;
+        padding: 4px 9px;
+    }
+}
+
+/* ======================================= */
+/* RESPONSIVE: Móvil (max 480px)           */
+/* ======================================= */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 10px;
+        height: 58px;
+        min-height: 58px;
+    }
+
+    .navbar.scrolled {
+        height: 50px;
+        min-height: 50px;
+        padding: 0 8px;
+    }
+
+    .logo-navbar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .navbar.scrolled .logo-navbar {
+        width: 30px;
+        height: 30px;
+    }
+
+    .principal-avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .navbar.scrolled .principal-avatar {
+        width: 28px;
+        height: 28px;
+    }
+
+    .principal-logout {
+        font-size: 0.72rem;
+        padding: 4px 7px;
+        border-radius: 5px;
+    }
+
+    .navbar-right {
+        gap: 12px;
+    }
+
+    .user-button {
+        padding: 4px 6px;
+        gap: 6px;
+        border-radius: 8px;
+    }
+
+    /* Íconos más pequeños en móvil */
+    .btn-config i,
+    .btn-admin i,
+    .btn-alertas i {
+        font-size: 1.2rem !important;
+    }
+
+    .navbar.scrolled .btn-config i,
+    .navbar.scrolled .btn-admin i,
+    .navbar.scrolled .btn-alertas i {
+        font-size: 1rem !important;
+    }
+}
+
+/* ======================================= */
+/* RESPONSIVE: Móvil muy pequeño (max 360px)*/
+/* ======================================= */
+@media (max-width: 360px) {
+    .navbar {
+        padding: 0 6px;
+    }
+
+    .btn-admin,
+    .btn-alertas {
+        display: none; /* En pantallas muy pequeñas ocultamos admin/alertas */
+    }
+
+    .principal-logout {
+        font-size: 0.68rem;
+        padding: 3px 6px;
+    }
+}

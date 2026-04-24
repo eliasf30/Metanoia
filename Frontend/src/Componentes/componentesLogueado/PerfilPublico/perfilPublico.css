@@ -1,0 +1,430 @@
+/* PerfilPublico.css - estilos limpios y centrados */
+
+.perfil-container {
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px;
+}
+
+.perfil-card {
+  width: 100%;
+  max-width: 560px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px 30px;
+  box-shadow: 0 8px 30px rgba(25, 20, 40, 0.06);
+  text-align: center;
+  position: relative;
+}
+
+/* avatar */
+.avatar-wrap {
+  position: relative;
+  display: inline-block;
+  margin-top: -8px;
+  margin-bottom: 12px;
+}
+
+.avatar-img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid #ffffff;
+  box-shadow: 0 6px 18px rgba(20, 20, 40, 0.08);
+}
+
+/* Boton de camara, posicionado sobre la imagen, inferior izquierdo */
+.avatar-camera {
+  position: absolute;
+  left: 10px;
+  /* ajustá si querés moverlo más hacia adentro */
+  bottom: 10px;
+  /* queda pegado a la parte inferior de la foto */
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(22, 22, 22, 0.07);
+  box-shadow: 0 6px 14px rgba(20, 20, 40, 0.08);
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+}
+
+/* nombre y badge */
+.perfil-nombre {
+  margin: 10px 0 6px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #222;
+}
+
+.perfil-badge {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 8px 28px;
+  border-radius: 12px;
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.88rem;
+}
+
+/* colores de badge  ---------------------------------------------------------------*/            
+.badge-admin {
+  background: #4b78a3;
+}
+
+/* Rojo pastel (simulando danger) */
+.badge-psic {
+  background: var(--color-met-mint);
+  color: var(--color-met-text);
+}
+
+/* Menta Pastel */
+.badge-default {
+  background: var(--color-met-accent-dark);
+}
+
+/* Morado Pastel */
+/* campos */
+.perfil-campos {
+  margin-top: 8px;
+}
+
+.campo-card {
+  background: #ffffff;
+  border-radius: 10px;
+  /* Ajuste de padding para identar */
+  padding: 12px 20px; 
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px rgba(22, 22, 40, 0.03);
+  position: relative;
+  text-align: left;
+}
+
+/* header con label y botón pequeño de editar */
+.campo-header {
+  display: flex;
+  align-items: center;
+  /* 🟢 MODIFICACIÓN: Ya no necesitamos space-between, solo start */
+  justify-content: flex-start; 
+  margin-bottom: 8px;
+}
+
+.campo-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #222;
+}
+
+.btn-ellipsis {
+  /* ELIMINADO en JSX, pero mantengo los estilos relacionados con los campos */
+  border: 1px solid rgba(22, 22, 40, 0.06);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* body del campo */
+.campo-body {
+  padding: 4px 0;
+  text-align: left;
+}
+
+.campo-valor {
+  color: #444;
+  margin: 0;
+  font-size: 0.98rem;
+  text-align: left !important; 
+}
+
+/* miembro desde */
+.miembro {
+  margin-top: 8px;
+  color: #6b6b6b;
+  font-weight: 600;
+}
+
+.fecha {
+  color: #444;
+  font-weight: 600;
+}
+
+/* botones de acción inferiores */
+.acciones-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+/* fuerza a que los botones tengan ancho mínimo igual y tamaño similar */
+.btn-action {
+  min-width: 170px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* Asegura que el botón de Guardar Cambios (btn-primary) use el gradiente */
+  background: var(--met-gradient) !important;
+  border: none !important;
+  color: white !important;
+}
+
+/* 🟢 NUEVO: Estilo para el botón secundario (Cancelar) */
+.btn-secondary {
+  background: #e9ecef !important;
+  border: none !important;
+  color: #333 !important;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: #dcdcdc !important;
+}
+
+/* menú de tres puntos arriba a la derecha */
+.menu-opcioness {
+  width: auto;
+  position: absolute;
+  z-index: 10;
+}
+
+.btn-menu {
+  background: white;
+  border: 1px solid rgba(22, 22, 40, 0.06);
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease;
+}
+
+.btn-menu:hover {
+  background: #f8f8f8;
+}
+
+.menu-dropdown {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+  width: 210px;
+  min-width: 210px;
+  overflow: hidden;
+}
+
+.menu-dropdown button {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: normal;
+  word-break: keep-all;
+  box-sizing: border-box;
+}
+
+.menu-dropdown button:last-child {
+  border-bottom: none;
+}
+
+.menu-dropdown button:hover {
+  background: #f5f5f5;
+}
+
+.btn-menu i {
+  font-size: 20px;
+  color: #444;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- MODAL DE REPORTE --- */
+.modal-reporte-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 15, 25, 0.45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+  /* más bajo que Swal */
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.modal-reporte {
+  background: #fff;
+  padding: 26px 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  position: relative;
+  animation: slideUp 0.25s ease-out;
+}
+
+.modal-reporte h3 {
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: #222;
+}
+
+.modal-reporte p {
+  margin-bottom: 12px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.modal-reporte select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: #fafafa;
+  transition: border-color 0.2s;
+}
+
+.modal-reporte select:focus {
+  outline: none;
+  border-color: #3aa0d0;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.modal-buttons .btn {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 8px 14px;
+}
+
+.modal-buttons .btn-secondary {
+  background: #e9ecef;
+  border: none;
+  color: #333;
+}
+
+.modal-buttons .btn-secondary:hover {
+  background: #dcdcdc;
+}
+
+.modal-buttons .btn-danger {
+  background: #dc3545;
+  border: none;
+}
+
+.modal-buttons .btn-danger:hover {
+  background: #c82333;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0.9;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* responsivo */
+@media (max-width: 480px) {
+  .perfil-card {
+    padding: 16px;
+  }
+
+  .avatar-img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .btn-action {
+    min-width: 120px;
+    font-size: 0.85rem;
+  }
+
+  .avatar-camera {
+    left: 6px;
+    bottom: 6px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .menu-dropdown {
+    /* En móvil el dropdown puede quedar cortado a la derecha,
+       lo anclamos al borde del card */
+    right: 0;
+    left: auto;
+    width: 190px;
+  }
+
+  .acciones-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .acciones-row .btn-action {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .modal-reporte {
+    width: 95%;
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .perfil-nombre {
+    font-size: 1.3rem;
+  }
+
+  .perfil-badge {
+    font-size: 0.8rem;
+    padding: 6px 18px;
+  }
+}

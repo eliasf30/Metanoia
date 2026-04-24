@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "public"."Usuario" ALTER COLUMN "dni" SET DATA TYPE TEXT,
+ALTER COLUMN "telefono" SET DATA TYPE TEXT,
+ALTER COLUMN "matricula" DROP NOT NULL,
+ALTER COLUMN "matricula" SET DATA TYPE TEXT;

@@ -1,0 +1,236 @@
+/* src/Componentes/componentesLogueado/Psicologos/psicologos.css - REDISEÑO UX/UI */
+
+/* Contenedor principal */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Títulos */
+h3 {
+  font-weight: 700;
+  color: var(--color-met-text);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* 🔍 FILTROS + BUSCADOR — bloque alineado */
+.filtros-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto 24px auto;
+}
+
+.filtros-selects {
+  display: flex;
+  gap: 10px;
+}
+
+.filtros-selects .form-select {
+  flex: 1;
+}
+
+.buscador-input {
+  border-radius: 8px;
+  border: 1px solid var(--color-met-accent);
+  padding: 0.4rem 1rem;
+  font-size: 0.95rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  width: 100%;
+}
+
+.buscador-input:focus {
+  border-color: var(--color-met-accent-dark);
+  box-shadow: 0 0 0 1px var(--color-met-accent-dark);
+  outline: none;
+}
+
+/* Grid de psicólogos */
+.psicologos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Card psicólogo */
+.psicologo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(100, 149, 237, 0.15);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  cursor: pointer;
+  border: 1px solid rgba(168, 146, 227, 0.1);
+  background-color: var(--color-met-bg-light);
+  padding: 20px;
+  height: 100%;
+}
+
+.psicologo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(168, 146, 227, 0.25);
+}
+
+/* Header: avatar izquierda, nombre+badge derecha */
+.psicologo-header-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Columna de nombre y badge — centrados debajo del nombre */
+.psicologo-nombre-especialidad {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  min-width: 0; /* evita overflow en nombres largos */
+}
+
+/* Nombre */
+.psicologo-nombre-texto {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-met-primary-dark);
+  margin: 0;
+  padding: 0;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* Avatar circular */
+.psicologo-avatar {
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--color-met-accent-dark);
+  flex-shrink: 0;
+}
+
+/* Badge de especialidad — alineado a la izquierda, bajo el nombre */
+.psicologo-badge-main {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 16px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: var(--color-met-accent-dark);
+  color: white;
+  align-self: flex-start;
+}
+
+/* Card body */
+.card-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: var(--color-met-text-light);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+/* Descripción */
+.descripcion-text {
+  font-style: italic;
+  color: #666;
+  font-size: 0.88rem;
+  margin: 15px 0 20px 0;
+  flex-grow: 1;
+  width: 100%;
+  text-align: left;
+}
+
+/* Ocultar elementos no usados */
+.psicologo-badges-container,
+.psicologo-badge-secondary {
+  display: none;
+}
+
+/* Botón chatear */
+.psicologo-card .met-btn-submit-container {
+  margin-top: 10px;
+  width: 100%;
+  max-width: 250px;
+  align-self: center;
+}
+
+.psicologo-card .met-btn-submit {
+  width: 100%;
+}
+
+/* Selects base */
+.form-select {
+  border-radius: 8px;
+  border: 1px solid var(--color-met-accent);
+  padding: 0.4rem 1rem;
+  transition: border-color 0.3s;
+}
+
+.form-select:focus {
+  border-color: var(--color-met-accent-dark);
+  box-shadow: 0 0 0 1px var(--color-met-accent-dark);
+}
+
+/* Mensaje sin resultados */
+p.text-muted {
+  font-size: 1rem;
+  color: #777;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+
+  .psicologos-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  /* Selects en columna en móvil para que no se corten */
+  .filtros-selects {
+    flex-direction: column;
+  }
+
+  .filtros-selects .form-select {
+    width: 100%;
+    padding-right: 2.5rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 576px) {
+  .psicologos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .psicologo-card .met-btn-submit-container {
+    max-width: 100%;
+  }
+}

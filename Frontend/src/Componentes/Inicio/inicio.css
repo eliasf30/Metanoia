@@ -1,0 +1,111 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap");
+
+/* Logo */
+.met-logo {
+  width: 80px;
+  height: auto;
+}
+
+/* Gradiente de texto en header */
+.met-text-gradient {
+  color: var(--color-met-primary-dark);
+}
+
+/* Botón Activo (Header/Pestaña) */
+.met-btn-header {
+  background: var(--met-gradient);
+  color: #ffffff;
+  border: none;
+  border-radius: 1rem;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.met-btn-header:hover {
+  /* CAMBIOS CLAVE: */
+  color: var(--color-met-text); /* Letras Negras */
+  background: var(--color-met-bg-light); /* Fondo blanco/claro para contraste */
+  /* Reaplicamos el degradado solo en el hover si el fondo es claro, o lo aclaramos */
+  background: linear-gradient(135deg, #e3e9ff 0%, #a6d8ff 100%); 
+  
+  /* Efecto visual: levantamiento y sombra más pronunciada */
+  transform: translateY(-4px); 
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2); 
+  
+  opacity: 1; /* Aseguramos que no haya opacidad */
+}
+
+.met-boton {
+  background: var(--met-gradient);
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 1rem 3.5rem;
+  font-weight: 600;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+.met-boton:hover {
+  /* CAMBIOS CLAVE: */
+  color: var(--color-met-text); /* Letras Negras */
+  background: var(--color-met-bg-light); /* Fondo blanco/claro para contraste */
+  /* Reaplicamos el degradado solo en el hover si el fondo es claro, o lo aclaramos */
+  background: linear-gradient(135deg, #e3e9ff 0%, #a6d8ff 100%); 
+  
+  /* Efecto visual: levantamiento y sombra más pronunciada */
+  transform: translateY(-4px); 
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2); 
+  
+  opacity: 1; /* Aseguramos que no haya opacidad */
+}
+
+/* Botón principal "Ingresar" del formulario de Login */
+.met-btn-login {
+  background: var(--met-gradient);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.9rem 1.5rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 15px rgba(100, 149, 237, 0.4);
+}
+
+.met-btn-login:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Estilo para el link de "Olvidaste tu contraseña?" */
+.link-metanoia {
+  color: var(--color-met-primary-dark);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease-in-out;
+}
+
+.link-metanoia:hover {
+  color: var(--color-met-accent-dark);
+  text-decoration: underline;
+}
+
+/* Componentes de Header Scroll */
+.met-navBar {
+  height: auto;
+  min-height: 50px;
+  transition: all 0.3s ease-in-out;
+}
+.met-logo-scrolled {
+  width: 50px;
+}
+.met-text-scrolled {
+  font-size: 1.5rem !important;
+}

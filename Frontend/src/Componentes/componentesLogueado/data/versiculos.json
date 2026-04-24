@@ -1,0 +1,74 @@
+{
+  "miedo": [
+    { "texto": "\"En el día que temo, yo en ti confío.\" — Salmo 56:3" },
+    { "texto": "\"Dios no nos ha dado espíritu de cobardía, sino de poder, amor y dominio propio.\" — 2 Timoteo 1:7" },
+    { "texto": "\"El Señor es mi luz y mi salvación; ¿a quién temeré?\" — Salmo 27:1" },
+    { "texto": "\"Cuando pases por las aguas, yo estaré contigo.\" — Isaías 43:2" },
+    { "texto": "\"El amor perfecto echa fuera el temor.\" — 1 Juan 4:18" },
+    { "texto": "\"No temas, porque yo estoy contigo.\" — Isaías 41:10" },
+    { "texto": "\"Jehová es mi fortaleza y mi escudo.\" — Salmo 28:7" },
+    { "texto": "\"Aunque ande en valle de sombra de muerte, no temeré mal alguno.\" — Salmo 23:4" },
+    { "texto": "\"Confía en el Señor de todo corazón y no te apoyes en tu propia prudencia.\" — Proverbios 3:5" },
+    { "texto": "\"No temas, porque yo te redimí; te puse nombre, mío eres tú.\" — Isaías 43:1" }
+  ],
+  "tristeza": [
+    { "texto": "\"Cercano está Jehová a los quebrantados de corazón.\" — Salmo 34:18" },
+    { "texto": "\"Bienaventurados los que lloran, porque ellos recibirán consolación.\" — Mateo 5:4" },
+    { "texto": "\"El llanto podrá durar toda la noche, pero la alegría viene por la mañana.\" — Salmo 30:5" },
+    { "texto": "\"Echando toda vuestra ansiedad sobre Él, porque Él tiene cuidado de vosotros.\" — 1 Pedro 5:7" },
+    { "texto": "\"Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.\" — Mateo 11:28" },
+    { "texto": "\"Él sana a los quebrantados de corazón y venda sus heridas.\" — Salmo 147:3" },
+    { "texto": "\"No se turbe vuestro corazón, ni tenga miedo.\" — Juan 14:27" },
+    { "texto": "\"Jehová restaurará tu alma y te guiará por sendas de justicia.\" — Salmo 23:3" },
+    { "texto": "\"El Señor convertirá tu lamento en danza.\" — Salmo 30:11" },
+    { "texto": "\"Mi carne y mi corazón desfallecen, mas la roca de mi corazón y mi porción es Dios para siempre.\" — Salmo 73:26" }
+  ],
+  "felicidad": [
+    { "texto": "\"El corazón alegre constituye buen remedio.\" — Proverbios 17:22" },
+    { "texto": "\"Regocijaos en el Señor siempre.\" — Filipenses 4:4" },
+    { "texto": "\"Este es el día que hizo Jehová; nos gozaremos y alegraremos en él.\" — Salmo 118:24" },
+    { "texto": "\"Tú me has dado alegría mayor que la de ellos cuando abundan su grano y su vino.\" — Salmo 4:7" },
+    { "texto": "\"El gozo del Señor es mi fortaleza.\" — Nehemías 8:10" },
+    { "texto": "\"El justo se alegrará en Jehová y confiará en Él.\" — Salmo 64:10" },
+    { "texto": "\"Me mostrarás la senda de la vida; en tu presencia hay plenitud de gozo.\" — Salmo 16:11" },
+    { "texto": "\"El que siembra con lágrimas, con regocijo segará.\" — Salmo 126:5" },
+    { "texto": "\"El fruto del Espíritu es amor, gozo, paz…\" — Gálatas 5:22" },
+    { "texto": "\"Os he hablado para que mi gozo esté en vosotros, y vuestro gozo sea cumplido.\" — Juan 15:11" }
+  ],
+  "ira": [
+    { "texto": "\"Airaos, pero no pequéis.\" — Efesios 4:26" },
+    { "texto": "\"El necio da rienda suelta a su ira, pero el sabio la reprime.\" — Proverbios 29:11" },
+    { "texto": "\"El que tarda en airarse es grande de entendimiento.\" — Proverbios 14:29" },
+    { "texto": "\"Mejor es el que tarda en airarse que el fuerte.\" — Proverbios 16:32" },
+    { "texto": "\"La blanda respuesta quita la ira.\" — Proverbios 15:1" },
+    { "texto": "\"Dejad la ira y desechad el enojo.\" — Salmo 37:8" },
+    { "texto": "\"Todo hombre sea pronto para oír, tardo para hablar, tardo para airarse.\" — Santiago 1:19" },
+    { "texto": "\"No te apresures en tu espíritu a enojarte.\" — Eclesiastés 7:9" },
+    { "texto": "\"El enojo del hombre no obra la justicia de Dios.\" — Santiago 1:20" },
+    { "texto": "\"El prudente ve el mal y se aparta.\" — Proverbios 22:3" }
+  ],
+  "disgusto": [
+    { "texto": "\"Crea en mí, oh Dios, un corazón limpio.\" — Salmo 51:10" },
+    { "texto": "\"Renovaos en el espíritu de vuestra mente.\" — Efesios 4:23" },
+    { "texto": "\"No os conforméis a este siglo, sino transformaos por medio de la renovación de vuestro entendimiento.\" — Romanos 12:2" },
+    { "texto": "\"Echa de ti toda amargura, enojo y malicia.\" — Efesios 4:31" },
+    { "texto": "\"Limpiad las manos, y purificad vuestros corazones.\" — Santiago 4:8" },
+    { "texto": "\"Bienaventurados los de limpio corazón, porque ellos verán a Dios.\" — Mateo 5:8" },
+    { "texto": "\"Examinadlo todo; retened lo bueno.\" — 1 Tesalonicenses 5:21" },
+    { "texto": "\"Guarda tu corazón, porque de él mana la vida.\" — Proverbios 4:23" },
+    { "texto": "\"Si confesamos nuestros pecados, Él es fiel y justo para perdonarnos.\" — 1 Juan 1:9" },
+    { "texto": "\"El Señor limpia el corazón de los que confían en Él.\" — Salmo 73:1" }
+  ],
+  "sorpresa": [
+    { "texto": "\"Lo que el ojo no vio ni el oído oyó... eso ha preparado Dios para los que le aman.\" — 1 Corintios 2:9" },
+    { "texto": "\"Mis caminos son más altos que vuestros caminos, y mis pensamientos más que vuestros pensamientos.\" — Isaías 55:9" },
+    { "texto": "\"El que hace maravillas grandes, Él solo.\" — Salmo 136:4" },
+    { "texto": "\"Dios puede hacer muchísimo más de lo que pedimos o pensamos.\" — Efesios 3:20" },
+    { "texto": "\"He aquí, yo hago cosa nueva; pronto saldrá a luz. ¿No la conoceréis?\" — Isaías 43:19" },
+    { "texto": "\"Grande es el Señor y digno de toda alabanza; su grandeza es insondable.\" — Salmo 145:3" },
+    { "texto": "\"¿Acaso hay algo demasiado difícil para el Señor?\" — Génesis 18:14" },
+    { "texto": "\"Los que esperan en el Señor renovarán sus fuerzas; volarán como las águilas.\" — Isaías 40:31" },
+    { "texto": "\"¡Oh profundidad de las riquezas de la sabiduría de Dios! ¡Cuán insondables son sus juicios!\" — Romanos 11:33" },
+    { "texto": "\"El Señor hará grandes cosas con nosotros; estaremos alegres.\" — Salmo 126:3" }
+  ]
+}

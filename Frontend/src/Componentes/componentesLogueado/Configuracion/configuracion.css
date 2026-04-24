@@ -1,0 +1,143 @@
+/* src/Componentes/componentesLogueado/Configuracion/configuracion.css */
+
+.config-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* 🟢 MODIFICACIÓN: Alinear al inicio (top) */
+  /* Reemplazamos la altura fija (88vh) para que fluya con el contenido de la página */
+  padding-top: 50px;
+  padding-bottom: 50px;
+  background-color: transparent;
+  /* Usamos el fondo global de la App */
+  min-height: 80vh;
+}
+
+.config-card {
+  /* 🟢 USAMOS met-card: Estilos heredados del sistema */
+  background: var(--color-met-bg-light);
+  border-radius: 1.5rem;
+  /* Más redondeado */
+  box-shadow: 0 8px 30px rgba(100, 149, 237, 0.15);
+  /* Sombra pastel */
+  width: 450px;
+  /* Aumentamos ligeramente el ancho */
+  padding: 30px 40px;
+  position: relative; /* 🟢 CLAVE: Para posicionar el botón de cierre */
+}
+
+/* 🟢 NUEVO: Estilo para el botón de cierre/volver */
+.btn-close-config {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: var(--color-met-text-light); /* Gris suave */
+    font-size: 1.2rem;
+    padding: 5px;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-close-config:hover {
+    color: #e35353; /* Rojo suave de Metanoia para hover */
+    transform: rotate(90deg);
+}
+
+.config-title {
+  font-size: 1.6rem;
+  /* Un poco más grande */
+  font-weight: 700;
+  color: var(--color-met-primary-dark);
+  /* Azul Metanoia Oscuro */
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.config-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  /* Más espacio */
+  padding: 15px;
+  /* Padding interno para cada item */
+  border-radius: 10px;
+  background-color: #f7faff;
+  /* Fondo muy claro para el item */
+  border: 1px solid rgba(168, 146, 227, 0.2);
+  /* Borde suave */
+}
+
+.config-item h5 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.config-item p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--color-met-text-light);
+  /* Gris suave */
+}
+
+/* Toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 55px; /* Un poco más ancho */
+  height: 30px; /* Un poco más alto */
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #e9ecef; /* Gris muy claro/neutro */
+  transition: 0.4s;
+  border-radius: 30px; /* Completamente redondeado */
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 24px; /* Un poco más grande */
+  width: 24px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white; /* 🟢 CLAVE: Color blanco sólido */
+  transition: 0.4s;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra sutil en el círculo */
+}
+
+input:checked + .slider {
+  /* Usamos el gradiente de Metanoia */
+  background: var(--met-gradient); 
+}
+
+input:checked + .slider:before {
+  /* 🟢 CLAVE: Ajuste de desplazamiento a 25px para el ancho de 55px */
+  transform: translateX(8px); 
+}
+
+
+/* Media query para ajustes responsivos */
+@media (max-width: 500px) {
+  .config-card {
+    width: 90vw;
+    padding: 20px 25px;
+  }
+}

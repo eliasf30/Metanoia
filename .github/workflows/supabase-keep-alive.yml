@@ -1,0 +1,31 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: '0 0,8,16 * * *'
+  workflow_dispatch: 
+
+jobs:
+  ping_db:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Limpiar TODA la tabla de mantenimiento
+        run: |
+          curl -i -X DELETE "https://szcvlvbbiajwbrjdicfk.supabase.co/rest/v1/_maintenance_ping?id=gt.0" \
+          -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6Y3ZsdmJiaWFqd2JyamRpY2ZrIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NzM4NzkxMiwiZXhwIjoyMDcyOTYzOTEyfQ.jFPL2B0X8FKXczpEG35prT1J9Qdew7yaogseYEZQNSo" \
+          -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6Y3ZsdmJiaWFqd2JyamRpY2ZrIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NzM4NzkxMiwiZXhwIjoyMDcyOTYzOTEyfQ.jFPL2B0X8FKXczpEG35prT1J9Qdew7yaogseYEZQNSo" \
+          -H "Content-Type: application/json"
+
+      - name: 2. Insertar 5 registros nuevos
+        run: |
+          for i in {1..5}
+          do
+            echo "Insertando registro $i..."
+            curl -i -X POST "https://szcvlvbbiajwbrjdicfk.supabase.co/rest/v1/_maintenance_ping" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6Y3ZsdmJiaWFqd2JyamRpY2ZrIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NzM4NzkxMiwiZXhwIjoyMDcyOTYzOTEyfQ.jFPL2B0X8FKXczpEG35prT1J9Qdew7yaogseYEZQNSo" \
+            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6Y3ZsdmJiaWFqd2JyamRpY2ZrIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NzM4NzkxMiwiZXhwIjoyMDcyOTYzOTEyfQ.jFPL2B0X8FKXczpEG35prT1J9Qdew7yaogseYEZQNSo" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=minimal" \
+            -d "{ \"last_ping\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" }"
+            sleep 1
+          done

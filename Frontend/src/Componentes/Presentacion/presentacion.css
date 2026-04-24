@@ -1,0 +1,112 @@
+/* Fuente Poppins ya importada en App.css */
+@import url("https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Lexend+Giga:wght@100..900&display=swap");
+
+/* Iconos circulares de Cómo Funciona */
+.met-icon-circle {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  border-radius: 50%;
+}
+
+.bg-rosa {
+  background: var(--color-met-accent-dark); /* Usamos el morado pastel */
+}
+
+.bg-dark {
+  background: var(--color-met-primary-dark); /* Usamos el azul pastel oscuro */
+}
+
+
+/* Estilo para el texto "alguien con quien hablar" (subtítulo del H1) */
+.met-text-hero {
+    /* Usaremos el color morado oscuro de tu paleta */
+    color: #a892e3; 
+    /* Podemos aumentar ligeramente el peso si lo deseas */
+    font-weight: 800;
+}
+
+/* Estilo para la descripción */
+.met-description-hero {
+    /* Usamos el color de texto general de Metanoia, o un gris más oscuro */
+    color: var(--color-met-text); 
+    /* Aumentamos el tamaño y/o line-height si es necesario */
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* Responsive ajustes menores */
+@media (max-width: 767px) {
+  .inicio-landing h1 {
+    font-size: 2rem;
+  }
+  .met-btn-header {
+    width: 100%;
+  }
+  .met-card{
+    width: 95% !important;
+    margin: auto;
+  }
+
+}
+
+/* ── Navbar derecho presentación ── */
+.pres-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 6px;
+}
+
+/* Separador visual entre el ícono y el botón */
+.pres-navbar-right .btn-manual {
+  color: var(--color-met-primary-dark, #6495ed);
+  opacity: 0.85;
+}
+.pres-navbar-right .btn-manual:hover {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+/* Divisor sutil */
+.pres-navbar-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(0,0,0,0.12);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Botón Iniciar sesión mejorado */
+.pres-btn-login {
+  background: var(--met-gradient);
+  color: #fff !important;
+  border: none;
+  border-radius: 20px;
+  padding: 0.6rem 1.6rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transition: all 0.3s ease-in-out;
+  letter-spacing: 0.1px;
+  margin-right: 5px;
+}
+.pres-btn-login:hover {
+  color: var(--color-met-text) !important;
+  background: linear-gradient(135deg, #e3e9ff 0%, #a6d8ff 100%);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .pres-navbar-right { gap: 6px; padding-right: 2px; }
+  .pres-btn-login { font-size: 0.8rem; padding: 0.38rem 1rem; }
+  .pres-navbar-divider { display: none; }
+}

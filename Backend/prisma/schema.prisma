@@ -1,0 +1,220 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id                   Int                    @id @default(autoincrement())
+  nombre               String
+  apellido             String
+  nickname             String?                @unique
+  email                String                 @unique
+  emailVerificado      Boolean                @default(false)
+  password             String
+  descripcion          String?
+  avatar               String?
+  usuarioAnonimo       Boolean                @default(false)
+  genero               String?
+  dni                  String?                @unique
+  telefono             String?
+  matricula            String?                @unique
+  rol                  Rol                    @default(USUARIO)
+  createdAt            DateTime               @default(now())
+  especialidad         String?
+  ubicacion            String?
+  fechaNacimiento      DateTime?
+  baneado              Boolean                @default(false)
+  chatsComoUsuario1    Chat[]                 @relation("ChatUsuario1")
+  chatsComoUsuario2    Chat[]                 @relation("ChatUsuario2")
+  Comentario           Comentario[]
+  Like                 Like[]
+  mensajesEnviados     Mensaje[]              @relation("MensajesEnviados")
+  mensajesRecibidos    Mensaje[]              @relation("MensajesRecibidos")
+  Post                 Post[]
+  verificacionEmail    verificacionEmail[]
+  recuperacionPassword RecuperacionPassword[]
+  alertas              Alerta[]
+  RespuestaPrivada     RespuestaPrivada[]     @relation("RespuestasPrivadasAutor")
+  alertasVistas        AlertaVista[]
+}
+
+model RecuperacionPassword {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  expiraA   DateTime
+  creadoEn  DateTime @default(now())
+}
+
+model verificacionEmail {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  token     String   @unique
+  createdAt DateTime @default(now())
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+}
+
+model Post {
+  id                   Int          @id @default(autoincrement())
+  contenido            String?
+  imagenUrl            String?
+  createdAt            DateTime     @default(now())
+  emocionPrincipal     String?
+  emocionesSecundarias String[]
+  autorId              Int
+  titulo               String?
+  fijado               Int          @default(0)
+  Comentario           Comentario[]
+  Like                 Like[]
+  autor                Usuario      @relation(fields: [autorId], references: [id], onDelete: Cascade)
+}
+
+model Comentario {
+  id               Int                @id @default(autoincrement())
+  contenido        String
+  createdAt        DateTime           @default(now())
+  postId           Int
+  autorId          Int
+  anonimo          Boolean            @default(false)
+  oculto           Boolean            @default(false)
+  autor            Usuario            @relation(fields: [autorId], references: [id], onDelete: Cascade)
+  post             Post               @relation(fields: [postId], references: [id], onDelete: Cascade)
+  alertas          Alerta[]
+  RespuestaPrivada RespuestaPrivada[]
+}
+
+model RespuestaPrivada {
+  id           Int        @id @default(autoincrement())
+  contenido    String
+  comentarioId Int
+  autorId      Int
+  createdAt    DateTime   @default(now())
+  comentario   Comentario @relation(fields: [comentarioId], references: [id], onDelete: Cascade)
+  autor        Usuario    @relation("RespuestasPrivadasAutor", fields: [autorId], references: [id])
+}
+
+model Like {
+  id        Int      @id @default(autoincrement())
+  postId    Int
+  usuarioId Int
+  createdAt DateTime @default(now())
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+}
+
+model Mensaje {
+  id         Int      @id @default(autoincrement())
+  emisorId   Int
+  receptorId Int
+  chatId     Int
+  contenido  String?
+  imagenUrl  String?
+  createdAt  DateTime @default(now())
+  chat       Chat     @relation("ChatMensajes", fields: [chatId], references: [id], onDelete: Cascade)
+  emisor     Usuario  @relation("MensajesEnviados", fields: [emisorId], references: [id])
+  receptor   Usuario  @relation("MensajesRecibidos", fields: [receptorId], references: [id])
+}
+
+model Chat {
+  id         Int       @id @default(autoincrement())
+  usuario1Id Int
+  usuario2Id Int
+  createdAt  DateTime  @default(now())
+  usuario1   Usuario   @relation("ChatUsuario1", fields: [usuario1Id], references: [id])
+  usuario2   Usuario   @relation("ChatUsuario2", fields: [usuario2Id], references: [id])
+  mensajes   Mensaje[] @relation("ChatMensajes")
+}
+
+enum Rol {
+  USUARIO
+  PSICOLOGO
+  ADMIN
+}
+
+enum AmbitoReporte {
+  PUBLICACION
+  COMENTARIO
+  PERFIL
+}
+
+enum EstadoReporte {
+  PENDIENTE
+  ATENDIDO
+}
+
+enum EstadoAlerta {
+  PENDIENTE
+  REVISADA
+}
+
+model Reporte {
+  id                          Int           @id @default(autoincrement())
+  ambito                      AmbitoReporte
+  idObjetivo                  Int
+  idReportante                Int
+  cantidad                    Int           @default(1)
+  razon                       String?
+  estado                      EstadoReporte @default(PENDIENTE)
+  creadoEn                    DateTime      @default(now())
+  nota                        String?
+  accionTomada                String?
+  atendidaEn                  DateTime?
+  atendidoPor                 Int?
+  atendidoPorNombre           String?
+  estadoGestion               String?
+  analizandoPor               Int?
+  analizandoPorNombre         String?
+  analizandoDesde             DateTime?
+  contenidoEliminado          Boolean       @default(false)
+  contenidoEliminadoEn        DateTime?
+  contenidoEliminadoPorNombre String?
+
+  @@index([ambito, idObjetivo])
+  @@index([idReportante])
+}
+
+model Alerta {
+  id                   Int          @id @default(autoincrement())
+  usuarioId            Int
+  comentarioId         Int?
+  nombre               String
+  apellido             String
+  contenido            String
+  estado               EstadoAlerta @default(PENDIENTE)
+  creadaEn             DateTime     @default(now())
+  notaRevision         String?
+  accionTomada         String?
+  revisadaEn           DateTime?
+  revisadaPor          Int?
+  revisadaPorNombre    String?
+  analizandoPor        Int?
+  analizandoPorNombre  String?
+  analizandoDesde      DateTime?
+  notasAnalisis        String?
+  comentarioEliminado  Boolean      @default(false)
+  eliminadoPorId       Int?
+  eliminadoPorNombre   String?
+  eliminadoEn          DateTime?
+
+  usuario    Usuario       @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  comentario Comentario?   @relation(fields: [comentarioId], references: [id], onDelete: SetNull)
+  vistas     AlertaVista[]
+}
+
+model AlertaVista {
+  id        Int      @id @default(autoincrement())
+  alertaId  Int
+  usuarioId Int
+  vistoPor  DateTime @default(now())
+
+  alerta    Alerta   @relation(fields: [alertaId], references: [id], onDelete: Cascade)
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@unique([alertaId, usuarioId])
+  @@index([usuarioId])
+}

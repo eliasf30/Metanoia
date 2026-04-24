@@ -1,0 +1,30 @@
+/* Redefinición mínima, usando clases de App.css y registroPsicologos.css si es necesario */
+
+.met-preview-image {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--color-met-accent); /* Borde Lavanda */
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.met-contador-caracteres {
+  position: absolute;
+  bottom: 5px;
+  right: 12px;
+  font-size: 0.85rem;
+  color: var(--color-met-text-light); /* Color gris suave */
+  margin: 0;
+}
+
+.met-descripcion-container {
+  position: relative;
+}
+
+@media (max-width: 1000px) {
+  .met-card {
+    width: 95vw !important;
+  }
+}

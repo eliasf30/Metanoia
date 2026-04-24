@@ -1,0 +1,31 @@
+export const barrios = [
+  "Centro",
+  "Alta Córdoba",
+  "General Paz",
+  "Nueva Córdoba",
+  "Alberdi",
+  "Argüello",
+  "Cerro de las Rosas",
+  "Villa Belgrano",
+  "Urca",
+  "Jardín",
+  "Guadalupe",
+  "Cofico",
+  "Nueva Italia",
+  "Villa Allende",
+  "Pueblo Nuevo",
+  "Cañitas",
+];
+
+export const especialidades = [
+  "Clínica",
+  "Infantil",
+  "Adolescentes",
+  "Adultos",
+  "Parejas y Familia",
+  "Cognitivo-Conductual",
+  "Psicoanálisis",
+  "Educacional",
+  "Laboral",
+  "Deportiva",
+];

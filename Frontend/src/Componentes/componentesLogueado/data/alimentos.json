@@ -1,0 +1,82 @@
+{
+  "miedo": {
+    "descripcion": "En la Medicina Tradicional China el miedo está asociado al riñón. Fortalecer los riñones con alimentos adecuados puede ayudar a equilibrar esta emoción.",
+    "alimentos": [
+      "Porotos negros",
+      "Lentejas",
+      "Sésamo negro",
+      "Algas marinas",
+      "Nueces",
+      "Semillas de calabaza",
+      "Agua tibia",
+      "Caldo de huesos",
+      "Pescado azul (salmonete, sardinas)",
+      "Aceite de oliva extra virgen"
+    ],
+    "fuente": "Basado en principios de la Medicina Tradicional China"
+  },
+  "tristeza": {
+    "descripcion": "La tristeza está vinculada al sistema pulmonar según la Medicina Tradicional China. Alimentos que fortalezcan esa energía pueden apoyar el bienestar emocional.",
+    "alimentos": [
+      "Pera cocida",
+      "Coles de Bruselas",
+      "Avena",
+      "Almendras",
+      "Cúrcuma",
+      "Jengibre",
+      "Uvas",
+      "Zanahorias",
+      "Cítricos (naranja, pomelo)",
+      "Agua con limón tibia"
+    ],
+    "fuente": "Adaptado de fuentes de dietética tradicional"
+  },
+  "felicidad": {
+    "descripcion": "La alegría saludable se vincula al corazón y al intestino delgado en la MTC. Mantener estos órganos en equilibrio contribuye al bienestar emocional.",
+    "alimentos": [
+      "Arroz integral",
+      "Batata",
+      "Espinacas",
+      "Frutos rojos (arándanos, frutillas)",
+      "Té verde",
+      "Semillas de girasol",
+      "Miel cruda",
+      "Yogur natural",
+      "Manzana",
+      "Plátano"
+    ],
+    "fuente": "Basado en principios dietéticos holísticos"
+  },
+  "ira": {
+    "descripcion": "La ira se relaciona con el hígado en la Medicina Tradicional China. Alimentos que apoyen su función pueden ayudar a canalizar esta emoción de modo saludable.",
+    "alimentos": [
+      "Verduras de hoja verde (acelga, rúcula)",
+      "Remolacha",
+      "Té de diente de león",
+      "Pepino",
+      "Brócoli al vapor",
+      "Cítricos amargos (pomelo, pomelo rojo)",
+      "Aceite de lino",
+      "Pescado blanco magro",
+      "Linaza molida",
+      "Manzana verde"
+    ],
+    "fuente": "Adaptado de dietética tradicional del hígado"
+  },
+  "disgusto": {
+    "descripcion": "El disgusto o rechazo se asocia con el sistema digestivo (bazo/estómago) en la MTC. Alimentos que apoyen una digestión armoniosa pueden acompañar el trabajo emocional.",
+    "alimentos": [
+      "Arroz basmati",
+      "Zanahoria cocida",
+      "Calabaza",
+      "Jengibre fresco",
+      "Semillas de alcaravea",
+      "Kéfir",
+      "Manzana cocida",
+      "Avena remojada",
+      "Caldo vegetal suave",
+      "Semillas de chía"
+    ],
+    "fuente": "Basado en tradiciones dietéticas orientales"
+  }
+}

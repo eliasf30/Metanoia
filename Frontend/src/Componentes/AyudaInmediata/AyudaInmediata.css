@@ -1,0 +1,246 @@
+/* ===================== */
+/* BOTÓN NAVBAR          */
+/* ===================== */
+.btn-ayuda-inmediata {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.btn-ayuda-inmediata:hover {
+  transform: scale(1.15);
+}
+
+.btn-ayuda-inmediata .sirena-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  display: inline-block;
+  animation: cambio-color-sirena 3s infinite;
+}
+
+@keyframes cambio-color-sirena {
+  0%   { filter: hue-rotate(0deg) saturate(1.5); }
+  25%  { filter: hue-rotate(20deg) saturate(2); }
+  50%  { filter: hue-rotate(-20deg) saturate(2.5); }
+  75%  { filter: hue-rotate(10deg) saturate(1.8); }
+  100% { filter: hue-rotate(0deg) saturate(1.5); }
+}
+
+/* ===================== */
+/* OVERLAY / MODAL       */
+/* ===================== */
+.ayuda-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 10, 20, 0.6);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInOverlay 0.2s ease;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.ayuda-modal {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 0;
+  max-width: 420px;
+  width: 92%;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.15), 0 8px 24px rgba(160, 80, 80, 0.12);
+  animation: slideUpModal 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+@keyframes slideUpModal {
+  from { opacity: 0; transform: translateY(40px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Header con gradiente */
+.ayuda-modal-header {
+  background: linear-gradient(135deg, #a84444 0%, #c0625a 55%, #d4847c 100%);
+  padding: 28px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.ayuda-sirena-grande {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25));
+  animation: sirena-bounce 2s ease-in-out infinite;
+}
+
+@keyframes sirena-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+
+.ayuda-modal-header h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 6px;
+  letter-spacing: -0.3px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.ayuda-modal-header p {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.85);
+  margin: 0;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+/* Botón cerrar */
+.ayuda-btn-cerrar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.ayuda-btn-cerrar:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+/* Cuerpo del modal */
+.ayuda-modal-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Tarjetas de números */
+.ayuda-numero-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #f2f2f2;
+  border: 1.5px solid #d8d8d8;
+  border-radius: 14px;
+  padding: 14px 44px 14px 16px;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.ayuda-numero-card:hover {
+  border-color: #f0d0cc;
+  background: #fdf5f4;
+  box-shadow: 0 4px 16px rgba(180, 80, 80, 0.07);
+}
+
+.ayuda-numero-label {
+  font-size: 0.68rem;
+  color: #888;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 3px;
+}
+
+.ayuda-numero-valor {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: 1px;
+}
+
+/* Botón copiar — flotante, esquina superior derecha */
+.btn-copiar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #f1f3f5;
+  border: none;
+  border-radius: 7px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.ayuda-numero-card:hover .btn-copiar {
+  opacity: 1;
+}
+
+.btn-copiar:hover {
+  background: #e2e5e9;
+  transform: scale(1.08);
+}
+
+.btn-copiar.copiado {
+  opacity: 1;
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* Pie del modal */
+.ayuda-modal-footer {
+  padding: 0 22px 18px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: #777;
+  line-height: 1.5;
+}
+
+.ayuda-modal-footer strong {
+  color: #c0625a;
+}
+
+/* ======================== */
+/* RESPONSIVE               */
+/* ======================== */
+@media (max-width: 768px) {
+  .btn-ayuda-inmediata { width: 32px; height: 32px; }
+  .btn-ayuda-inmediata .sirena-icon { font-size: 1.2rem; }
+}
+
+@media (max-width: 480px) {
+  .ayuda-modal-header { padding: 22px 20px 18px; }
+  .ayuda-modal-body   { padding: 16px 16px 18px; }
+  .ayuda-modal-footer { padding: 0 16px 16px; }
+  .ayuda-numero-valor { font-size: 1.2rem; }
+  /* En mobile el ícono siempre visible */
+  .btn-copiar { opacity: 0.5; }
+}

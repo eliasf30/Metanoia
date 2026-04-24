@@ -1,0 +1,399 @@
+/* =====================================================
+   CHAT — Mismo estilo que el botón de Frase del Día
+   Fondo blanco · Borde azul · Ícono nítido · 62px
+   ===================================================== */
+
+.chat-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1100;
+}
+
+/* ——— BOTÓN FLOTANTE ——— */
+.chatbtn {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 3px solid var(--c, #4b78c8);
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+
+  transition:
+    border-color 0.3s ease,
+    background   0.25s ease,
+    transform    0.24s cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow   0.24s ease;
+
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.1),
+    0 4px 16px var(--glow, rgba(75,120,200,0.22));
+}
+
+/* Pulso ultra sutil — igual que el libro */
+.chatbtn__ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--c, #4b78c8);
+  opacity: 0;
+  pointer-events: none;
+  animation: chatring 3.8s ease-out infinite;
+}
+
+@keyframes chatring {
+  0%   { opacity: 0.18; transform: scale(1);   }
+  60%  { opacity: 0;    transform: scale(1.4); }
+  100% { opacity: 0;    transform: scale(1.4); }
+}
+
+.chatbtn__ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* Hover */
+.chatbtn:hover {
+  background: var(--soft, #eef3fc);
+  transform: translateY(-3px) scale(1.07);
+  box-shadow:
+    0 6px 20px rgba(0,0,0,0.1),
+    0 8px 24px var(--glow, rgba(75,120,200,0.3));
+}
+
+.chatbtn:hover .chatbtn__ico {
+  transform: scale(1.1);
+}
+
+/* Estado abierto */
+.chatbtn--open {
+  background: var(--soft, #eef3fc);
+  border-color: var(--c, #4b78c8);
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.1),
+    0 4px 16px var(--glow, rgba(75,120,200,0.28));
+}
+
+.chatbtn--open .chatbtn__ring {
+  animation: none;
+  opacity: 0;
+}
+
+.chatbtn--open:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* ——— DROPDOWN ——— */
+.chat-dropdown {
+  position: absolute;
+  bottom: 76px;
+  right: 0;
+  width: 310px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.06),
+    0 10px 30px rgba(0,0,0,0.1),
+    0 0 0 1px rgba(0,0,0,0.04);
+  animation: chatSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes chatSlideUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* Header del dropdown */
+.chat-dropdown__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-bottom: 1.5px solid rgba(0,0,0,0.06);
+}
+
+.chat-dropdown__head-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #eef3fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chat-dropdown__title {
+  flex: 1;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.chat-dropdown__close {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.06);
+  border: none;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.18s, transform 0.18s, color 0.18s;
+}
+
+.chat-dropdown__close:hover {
+  background: rgba(0,0,0,0.13);
+  color: #111;
+  transform: scale(1.1);
+}
+
+/* Body — lista de chats */
+.chat-body {
+  max-height: 340px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.chat-body::-webkit-scrollbar { display: none; }
+
+/* Estado vacío / cargando */
+.chat-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 20px;
+}
+
+.chat-estado p {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8rem;
+  color: #aaa;
+  margin: 0;
+  text-align: center;
+}
+
+.chat-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid #e0e7f7;
+  border-top-color: #4b78c8;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Item de chat */
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.chat-item:last-child { border-bottom: none; }
+
+.chat-item:hover {
+  background: #f5f8ff;
+}
+
+/* Wrap para el avatar + punto de no leído */
+.chat-item__avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+}
+
+.chat-item__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eef3fc;
+  display: block;
+}
+
+/* Punto rojo en la esquina inferior derecha del avatar */
+.chat-item__dot {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #dc2626;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(220,38,38,0.25);
+  animation: dotPop 0.3s cubic-bezier(0.34, 1.6, 0.64, 1);
+}
+
+@keyframes dotPop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Item con no leídos: fondo levemente tintado */
+.chat-item--unread {
+  background: #f0f4ff;
+  border-left: 3px solid #4b78c8;
+}
+
+.chat-item--unread:hover {
+  background: #e6ecfa;
+}
+
+/* Nombre en negrita si hay no leídos */
+.chat-item__nombre--bold {
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+/* Hora en azul si hay no leídos */
+.chat-item__hora--unread {
+  color: #4b78c8;
+  font-weight: 700;
+}
+
+/* Preview en oscuro y negrita si hay no leídos */
+.chat-item__preview--unread {
+  color: #333;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .chat-item__avatar-wrap {
+    width: 40px;
+    height: 40px;
+  }
+  .chat-item__avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .chat-item__dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.chat-item__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.chat-item__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-item__nombre {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-item__hora {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.68rem;
+  color: #aaa;
+  flex-shrink: 0;
+}
+
+.chat-item__preview {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  color: #888;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .chat-container {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .chatbtn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .chat-dropdown {
+    width: calc(100vw - 32px);
+    right: 0;
+  }
+}
+/* ——— BADGE DE NO LEÍDOS ——— */
+.chatbtn__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(220, 38, 38, 0.45);
+  pointer-events: none;
+  /* Entrada con un pequeño rebote */
+  animation: badgePop 0.3s cubic-bezier(0.34, 1.6, 0.64, 1);
+  z-index: 2;
+}
+
+@keyframes badgePop {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 1; transform: scale(1);   }
+}
+
+/* Responsive: en móvil achicamos un poco el badge */
+@media (max-width: 480px) {
+  .chatbtn__badge {
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.6rem;
+    line-height: 18px;
+    top: -3px;
+    right: -3px;
+  }
+}

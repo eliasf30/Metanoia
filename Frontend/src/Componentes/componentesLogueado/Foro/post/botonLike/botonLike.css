@@ -1,0 +1,73 @@
+.boton-like {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #7a7a7a;
+  font-size: 15px;
+  transition: all 0.25s ease;
+  padding: 4px 6px;
+}
+
+.boton-like:hover .icono-like {
+  color: #e15b64;
+  transform: scale(1.1);
+}
+
+.boton-like:disabled {
+  opacity: 0.6;
+  
+}
+
+.icono-like {
+  font-size: 20px;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+/* Estado activo (likeado) */
+.boton-like.likeado .icono-like {
+  color: #e15b64;
+  animation: latido 0.3s ease;
+}
+
+/* Contador */
+.contador-likes {
+  font-size: 14px;
+  color: #555;
+  font-weight: 500;
+}
+
+.like-placeholder {
+  width: 45px;
+  height: 22px;
+  border-radius: 6px;
+  background: #f0f0f0;
+  animation: parpadeo 1s infinite alternate;
+}
+
+@keyframes parpadeo {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Animación del corazón */
+@keyframes latido {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.25);
+  }
+  60% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
